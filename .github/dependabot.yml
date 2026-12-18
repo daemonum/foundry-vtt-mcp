@@ -19,3 +19,7 @@ updates:
     ignore:
       # Base image must stay in step with the pinned git commits in Relay.Dockerfile.
       - dependency-name: "threehats/foundryvtt-rest-api-relay"
+      # node 25 broke the bridge build (corepack missing).
+      - dependency-name: "node"
+        update-types:
+          - "version-update:semver-major"
