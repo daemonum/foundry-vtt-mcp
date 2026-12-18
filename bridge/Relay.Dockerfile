@@ -1,4 +1,4 @@
-FROM node:22-alpine AS module
+FROM node:25-alpine AS module
 RUN apk add --no-cache git
 WORKDIR /module
 RUN git clone https://github.com/ThreeHats/foundryvtt-rest-api.git . && git checkout 6e00fe28eda0d1569a8db07ed8a0909bdfb6ee3d
