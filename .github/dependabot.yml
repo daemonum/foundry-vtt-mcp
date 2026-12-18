@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /bridge
+    schedule:
+      interval: weekly
+    ignore:
+      # Base image must stay in step with the pinned git commits in Relay.Dockerfile.
+      - dependency-name: "threehats/foundryvtt-rest-api-relay"
