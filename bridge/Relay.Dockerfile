@@ -9,7 +9,7 @@ RUN node -e 'const fs=require("fs"),p="src/ts/network/routers/all.ts";let s=fs.r
 RUN node -e 'const fs=require("fs"),p="src/ts/network/routers/all.ts";let s=fs.readFileSync(p,"utf8");s="import {router as MCPLibraryRouter} from \"./mcpLibrary\";\n"+s.replace("export const routers: Router[] = [","export const routers: Router[] = [MCPLibraryRouter,");fs.writeFileSync(p,s);'
 RUN CI=true npm run build
 
-FROM golang:1.26-alpine AS build
+FROM golang:1.27-alpine AS build
 RUN apk add --no-cache git
 WORKDIR /src
 RUN git clone https://github.com/ThreeHats/foundryvtt-rest-api-relay.git . && git checkout c5efd93d71ced973df321bd854fea0492f8bd53b
